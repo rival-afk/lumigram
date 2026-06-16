@@ -1,8 +1,8 @@
 {
-  "version_name": "12.6.4",
-  "version_code": 6668,
+  "version_name": "12.7.0",
+  "version_code": 6670,
   "package": "com.lumigram.messenger",
-  "build_date": "2026-05-26",
+  "build_date": "2026-06-16",
   "target_sdk": 36,
   "min_sdk": 23
 }

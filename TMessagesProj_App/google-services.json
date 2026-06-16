@@ -1,32 +1,13 @@
 {
   "project_info": {
-    "project_number": "0",
-    "project_id": "placeholder",
-    "storage_bucket": "placeholder.appspot.com"
+    "project_number": "656195047829",
+    "project_id": "rival-afk-lumigram",
+    "storage_bucket": "rival-afk-lumigram.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:0:android:0000000000000000",
-        "android_client_info": {
-          "package_name": "com.lumigram.messenger.beta"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "placeholder"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:0:android:0000000000000001",
+        "mobilesdk_app_id": "1:656195047829:android:dab77cdaf780489d44a69c",
         "android_client_info": {
           "package_name": "com.lumigram.messenger"
         }
@@ -34,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "placeholder"
+          "current_key": "AIzaSyDZFlv3bBAPZZz-wG_ugs6gOqti1llajAM"
         }
       ],
       "services": {
