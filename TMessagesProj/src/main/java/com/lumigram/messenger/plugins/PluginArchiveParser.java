@@ -28,7 +28,7 @@ public final class PluginArchiveParser {
 
     private static final String[] PLUGIN_EXTENSIONS = {".plugin", ".lplug", ".explug", ".zip", ".apk"};
 
-    static boolean isPluginFile(@NonNull File file) {
+    public static boolean isPluginFile(@NonNull File file) {
         String name = file.getName().toLowerCase(Locale.US);
         for (String ext : PLUGIN_EXTENSIONS) {
             if (name.endsWith(ext)) {

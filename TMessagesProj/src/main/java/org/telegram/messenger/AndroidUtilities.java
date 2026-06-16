@@ -4229,7 +4229,8 @@ public class AndroidUtilities {
         }
         if (f != null && f.exists()) {
             if (parentFragment != null && PluginArchiveParser.isPluginFile(f)) {
-                PluginManifest manifest = PluginArchiveParser.parse(f);
+                final File pluginFile = f;
+                PluginManifest manifest = PluginArchiveParser.parse(pluginFile);
                 if (manifest != null) {
                     AlertDialog.Builder builder = new AlertDialog.Builder(activity);
                     builder.setTitle(LocaleController.getString(R.string.PluginsInstall));
@@ -4241,7 +4242,7 @@ public class AndroidUtilities {
                     builder.setMessage(details);
                     builder.setPositiveButton(LocaleController.getString(R.string.PluginsInstallAction), (dialog, which) -> {
                         try {
-                            PluginManager.getInstance().installPlugin(f);
+                            PluginManager.getInstance().installPlugin(pluginFile);
                             Toast.makeText(activity, LocaleController.getString(R.string.PluginsInstalled) + ": " + manifest.name + " v" + manifest.version, Toast.LENGTH_SHORT).show();
                         } catch (Exception e) {
                             FileLog.e(e);
