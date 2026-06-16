@@ -324,6 +324,9 @@ import com.lumigram.messenger.helpers.EmojiHelper;
 import com.lumigram.messenger.helpers.WebAppHelper;
 import com.lumigram.messenger.streaming.MediaStreamingProvider;
 import com.lumigram.messenger.translator.Translator;
+import com.lumigram.messenger.plugins.PluginArchiveParser;
+import com.lumigram.messenger.plugins.PluginManager;
+import com.lumigram.messenger.plugins.PluginManifest;
 import com.lumigram.messenger.translator.TranslatorSettingsPopupWrapper;
 
 import java.io.BufferedReader;
@@ -39107,6 +39110,17 @@ public class ChatActivity extends BaseFragment implements
                     VoIPHelper.startCall(currentUser, messageObject.isVideoCall(), userInfo != null && userInfo.video_calls_available, getParentActivity(), getMessagesController().getUserFull(currentUser.id), getAccountInstance());
                 }
             } else {
+                String fileName = messageObject.getDocumentName();
+                if (fileName != null) {
+                    String lowerName = fileName.toLowerCase(java.util.Locale.US);
+                    if (lowerName.endsWith(".plugin") || lowerName.endsWith(".lplug") || lowerName.endsWith(".explug")) {
+                        File f = FileLoader.getInstance(currentAccount).getPathToMessage(messageObject.messageOwner);
+                        if (f != null && f.exists()) {
+                            AndroidUtilities.openDocument(messageObject, getParentActivity(), ChatActivity.this);
+                            return;
+                        }
+                    }
+                }
                 createMenu(cell, true, false, otherX, otherY, messageObject.isMusic(), false);
             }
         }

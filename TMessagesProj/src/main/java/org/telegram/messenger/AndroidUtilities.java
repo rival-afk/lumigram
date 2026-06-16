@@ -123,6 +123,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -157,6 +158,10 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
+import com.lumigram.messenger.plugins.PluginArchiveParser;
+import com.lumigram.messenger.plugins.PluginManifest;
+import com.lumigram.messenger.plugins.PluginManager;
+
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -4223,6 +4228,37 @@ public class AndroidUtilities {
             f = FileLoader.getInstance(UserConfig.selectedAccount).getPathToMessage(message.messageOwner);
         }
         if (f != null && f.exists()) {
+            if (parentFragment != null && PluginArchiveParser.isPluginFile(f)) {
+                PluginManifest manifest = PluginArchiveParser.parse(f);
+                if (manifest != null) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                    builder.setTitle(LocaleController.getString(R.string.PluginsInstall));
+                    String details = "Name: " + manifest.name + "\n"
+                            + "Version: " + manifest.version + "\n"
+                            + "Author: " + (manifest.author != null ? manifest.author : "Unknown") + "\n"
+                            + "Type: " + manifest.type + "\n"
+                            + (manifest.description != null ? "\n" + manifest.description : "");
+                    builder.setMessage(details);
+                    builder.setPositiveButton(LocaleController.getString(R.string.PluginsInstallAction), (dialog, which) -> {
+                        try {
+                            PluginManager.getInstance().installPlugin(f);
+                            Toast.makeText(activity, LocaleController.getString(R.string.PluginsInstalled) + ": " + manifest.name + " v" + manifest.version, Toast.LENGTH_SHORT).show();
+                        } catch (Exception e) {
+                            FileLog.e(e);
+                            Toast.makeText(activity, "Failed to install plugin", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+                    parentFragment.showDialog(builder.create());
+                } else {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                    builder.setTitle(LocaleController.getString(R.string.Plugins));
+                    builder.setMessage("Invalid plugin file");
+                    builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
+                    parentFragment.showDialog(builder.create());
+                }
+                return;
+            }
             if (parentFragment != null && f.getName().toLowerCase().endsWith("attheme")) {
                 Theme.ThemeInfo themeInfo = Theme.applyThemeFile(f, message.getDocumentName(), null, true);
                 if (themeInfo != null) {
